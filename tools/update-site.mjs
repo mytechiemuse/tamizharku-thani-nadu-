@@ -31,8 +31,9 @@
  *     hides itself if that link ever dies).
  *
  * Environment:
- *   IG_TOKEN               Instagram long-lived access token (required in
- *                          GitHub Actions, passed from the repo secret).
+ *   IG_TOKEN               Never-expiring system-user access token for the
+ *                          Instagram account (required in GitHub Actions,
+ *                          passed from the repo secret). See tools/README.md.
  *   IG_API_RESPONSE_FILE   Offline test mode: read a saved Graph API JSON
  *                          response from this file instead of calling the
  *                          API (no token needed). Used for dry tests.
@@ -49,7 +50,12 @@ import { fileURLToPath } from 'node:url';
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INDEX_PATH = process.env.INDEX_HTML_PATH || path.join(REPO_ROOT, 'index.html');
 const MAX_POSTS = 14;
-const API_BASE = 'https://graph.instagram.com/me/media';
+// @tamizharku_thani_naadu's Instagram user id. The IG_TOKEN is a
+// never-expiring system-user token (Meta app → "API setup with Unified
+// login"), and system-user tokens only work on the Facebook Graph API
+// host — graph.instagram.com cannot parse them.
+const IG_USER_ID = '17841463586550831';
+const API_BASE = 'https://graph.facebook.com/v21.0/' + IG_USER_ID + '/media';
 const API_FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
 const TAMIL_MONTHS = [
   'ஜனவரி', 'பிப்ரவரி', 'மார்ச்', 'ஏப்ரல்', 'மே', 'ஜூன்',
