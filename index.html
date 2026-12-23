@@ -405,18 +405,18 @@
 #pwaHelp p{font-size:14.5px;line-height:1.55;color:#ddd}
 #pwaHelp .cl{margin-top:14px;width:100%;background:linear-gradient(180deg,#f7e7bb,#cfa14f);color:#171106;border:0;border-radius:10px;padding:11px;font-weight:700;cursor:pointer}
 </style>
-<div id="pwaBar"><div class="t">📲 Get the <b>__NAME__</b> app — free, no Play Store needed</div><button class="go" id="pwaGo">Install</button><button class="x" id="pwaX" aria-label="Close">✕</button></div>
+<div id="pwaBar"><div class="t">📲 Get the <b>Tamizharku Thani Naadu</b> app — Completely Free, no Play Store needed</div><button class="go" id="pwaGo">Install</button><button class="x" id="pwaX" aria-label="Close">✕</button></div>
 <button id="pwaPill">📲 Get the app</button>
-<div id="pwaHelp"><div class="card"><h3>Get the __NAME__ app — free</h3><p id="pwaHelpTxt"></p><button class="cl" id="pwaHelpClose">Close</button></div></div>
+<div id="pwaHelp"><div class="card"><h3>Get the Tamizharku Thani Naadu app — Completely Free</h3><p id="pwaHelpTxt"></p><button class="cl" id="pwaHelpClose">Close</button></div></div>
 <script>
-(function(){var KEY='__KEY__',dp=null,bar=document.getElementById('pwaBar'),pill=document.getElementById('pwaPill'),help=document.getElementById('pwaHelp'),txt=document.getElementById('pwaHelpTxt');
+(function(){var KEY='tamizharku-install-dismissed',dp=null,bar=document.getElementById('pwaBar'),pill=document.getElementById('pwaPill'),help=document.getElementById('pwaHelp'),txt=document.getElementById('pwaHelpTxt');
 var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
 if(standalone){bar.remove();pill.remove();help.remove();return}
 var ua=navigator.userAgent||'',ios=/iphone|ipad|ipod/i.test(ua),saf=ios&&/safari/i.test(ua)&&!/crios|fxios|edgios/i.test(ua);
-function helpText(){if(ios&&!saf)return "On iPhone, this browser cannot install apps. Tap the menu and choose 'Open in Safari'. In Safari, tap Share \u2192 'Add to Home Screen' \u2192 Add. The __NAME__ icon will appear on your home screen.";
-if(ios)return "Tap the Share button, then 'Add to Home Screen', then Add. The __NAME__ icon will appear on your home screen \u2014 open it like any app.";
-if(/android/i.test(ua))return "Tap the \u22ee menu in Chrome and choose 'Install app' (or 'Add to Home screen'). The __NAME__ icon will appear on your home screen \u2014 open it like any app.";
-return "Look for the install icon in your browser's address bar, or open the browser menu and choose 'Install'. The __NAME__ icon will then open like any app."}
+function helpText(){if(ios&&!saf)return "On iPhone, this browser cannot install apps. Tap the menu and choose 'Open in Safari'. In Safari, tap Share \u2192 'Add to Home Screen' \u2192 Add. The Tamizharku Thani Naadu icon will appear on your home screen.";
+if(ios)return "Tap the Share button, then 'Add to Home Screen', then Add. The Tamizharku Thani Naadu icon will appear on your home screen \u2014 open it like any app.";
+if(/android/i.test(ua))return "Tap the \u22ee menu in Chrome and choose 'Install app' (or 'Add to Home screen'). The Tamizharku Thani Naadu icon will appear on your home screen \u2014 open it like any app.";
+return "Look for the install icon in your browser's address bar, or open the browser menu and choose 'Install'. The Tamizharku Thani Naadu icon will then open like any app."}
 function openHelp(){txt.textContent=helpText();help.style.display='flex'}
 pill.addEventListener('click',function(){if(dp){dp.prompt()}else openHelp()});
 document.getElementById('pwaGo').addEventListener('click',function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;bar.style.display='none';pill.style.display='block'})}else openHelp()});
@@ -425,7 +425,7 @@ document.getElementById('pwaHelpClose').addEventListener('click',function(){help
 help.addEventListener('click',function(e){if(e.target===help)help.style.display='none'});
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var d='0';try{d=localStorage.getItem(KEY)||'0'}catch(err){}if(d!=='1'){bar.style.display='flex';pill.style.display='none'}});
 window.addEventListener('appinstalled',function(){bar.style.display='none';pill.style.display='none'});
-if('serviceWorker' in navigator){navigator.serviceWorker.register('__PREFIX__sw.js').catch(function(){})}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 })();
 </script></body>
 </html>
