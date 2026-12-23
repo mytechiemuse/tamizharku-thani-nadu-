@@ -11,7 +11,7 @@ needs to be online for it to work.
    (`.github/workflows/update-site.yml`).
 2. The job runs `tools/update-site.mjs`, which asks **Instagram**:
    "What are the newest posts of @tamizharku_thani_naadu?"
-3. It takes the newest **14 reels** and compares them with the videos
+3. It takes the newest **18 reels** and compares them with the videos
    already on the website.
 4. **If nothing changed**, the job ends quietly.
 5. **If there are new posts**, it rebuilds only the video list inside

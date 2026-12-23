@@ -4,7 +4,7 @@
  *
  * What it does:
  *   1. Asks the Instagram Graph API for the latest posts of @tamizharku_thani_naadu.
- *   2. Keeps the latest 14 reels.
+ *   2. Keeps the latest 18 reels.
  *   3. If (and only if) that set of posts has changed compared with what
  *      index.html already shows, it rebuilds the two data blocks inside
  *      index.html — `var THUMBS={...}` (thumbnail pictures) and
@@ -49,7 +49,7 @@ import { fileURLToPath } from 'node:url';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INDEX_PATH = process.env.INDEX_HTML_PATH || path.join(REPO_ROOT, 'index.html');
-const MAX_POSTS = 14;
+const MAX_POSTS = 18;
 // @tamizharku_thani_naadu's Instagram user id. The IG_TOKEN is a
 // never-expiring system-user token (Meta app → "API setup with Unified
 // login"), and system-user tokens only work on the Facebook Graph API
@@ -123,7 +123,7 @@ async function fetchMediaFromApi(token) {
   // Try with like_count first (gives real ♥ counts); if the token/app does
   // not allow that field, retry with the basic field set.
   for (const fields of [API_FIELDS + ',like_count', API_FIELDS]) {
-    const url = API_BASE + '?fields=' + fields + '&limit=25&access_token=' + encodeURIComponent(token);
+    const url = API_BASE + '?fields=' + fields + '&limit=50&access_token=' + encodeURIComponent(token);
     try {
       const res = await fetch(url);
       const json = await res.json().catch(() => null);
