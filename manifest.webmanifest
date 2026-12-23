@@ -1,0 +1,17 @@
+{
+ "name": "Tamizharku Thani Naadu",
+ "short_name": "Tamizharku",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#111111",
+ "theme_color": "#ef4444",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
